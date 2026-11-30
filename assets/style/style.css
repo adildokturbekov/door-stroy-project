@@ -60,21 +60,23 @@
 .header__list {
     position: relative;
     font-weight: 400;
-    font-size: 13px;
+    font-size: 14px;
     padding-bottom: 4px;
-    color: var(--second-color);
+    color: var(--light-color);
+    transition: color 0.3s ease;
 }
 .header__list:hover {
-    color: var(--light-color);
+    color: var(--bronze);
 }
 .header__list::after {
     content: '';
     position: absolute;
-    left: 0;
+    left: 50%;
     bottom: 0;
     width: 0;
     height: 2px;
     background-color: var(--bronze);
+    transform: translateX(-50%);
     transition: width 0.3s ease;
 }
 .header__list:hover::after {
@@ -117,7 +119,7 @@
 /*header*/
 /*hero*/
 .hero {
-background: linear-gradient(90deg, rgba(11, 14, 13, 0.93) 0%, rgba(11, 14, 13, 0.5) 100%), 
+background: linear-gradient(90deg, rgba(11, 14, 13, 0.93) 0%, rgba(11, 14, 13, 0.5) 100%),
               url("../images/hero-backgraund_1x.webp") no-repeat center / cover;
     background-attachment: fixed;
     padding: 76px 0;
@@ -192,8 +194,8 @@ background: linear-gradient(90deg, rgba(11, 14, 13, 0.93) 0%, rgba(11, 14, 13, 0
 }
 .facts__box2-item {
     font-weight: 400;
-    font-size: 48px;   
-    color: var(--bronze); 
+    font-size: 48px;
+    color: var(--bronze);
 }
 .facts__box2-desc {
     font-weight: 400;
@@ -223,17 +225,15 @@ background: linear-gradient(90deg, rgba(11, 14, 13, 0.93) 0%, rgba(11, 14, 13, 0
     column-gap: 72px;
     padding-top: 40px;
 }
-.offers__img-box {
-    
-}
+
 .offers__img {
     width: 100%;
     overflow: hidden;
 }
 .offers__img img {
-    /* width: 100%;             
+    /* width: 100%;
     height: auto;             */
-    object-fit: cover;      
+    object-fit: cover;
     display: block;
 }
 .offers__desc-box {
@@ -257,7 +257,7 @@ background: linear-gradient(90deg, rgba(11, 14, 13, 0.93) 0%, rgba(11, 14, 13, 0
 }
 .action {
     position: relative;
-    padding-left: 16px; 
+    padding-left: 16px;
     font-weight: 400;
     font-size: 13px;
     color: var(--bronze);
@@ -267,8 +267,8 @@ background: linear-gradient(90deg, rgba(11, 14, 13, 0.93) 0%, rgba(11, 14, 13, 0
     position: absolute;
     left: 0;
     top: 50%;
-    transform: translateY(-50%); 
-    width: 6px;  
+    transform: translateY(-50%);
+    width: 6px;
     height: 6px;
     background-color: var(--bronze);
 }
@@ -388,7 +388,7 @@ background: linear-gradient(90deg, rgba(11, 14, 13, 0.93) 0%, rgba(11, 14, 13, 0
     font-weight: 400;
     font-size: 16px;
     line-height: 160%;
-    color:var(--second-color);
+    color: var(--second-color);
 
 }
 .cooperation__cards{
@@ -425,8 +425,9 @@ background: linear-gradient(90deg, rgba(11, 14, 13, 0.93) 0%, rgba(11, 14, 13, 0
     max-width: 550px;
 }
 .projects__content {
-   display:flex;
+   display: flex;
    padding: 36px 0;
+   gap: 72px;
 }
 .projects__text{
     display: flex;
@@ -483,53 +484,95 @@ background: linear-gradient(90deg, rgba(11, 14, 13, 0.93) 0%, rgba(11, 14, 13, 0
     height: 418px;
     background: var(--cards-bc);
 
+    border: 1px solid #383d35;
+    border-radius: 4px;
+    box-sizing: border-box;
+    overflow: hidden;
+
+    --rotate-x: 0deg;
+    --rotate-y: 0deg;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+
+    transition: transform 0.2s ease-out, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 .projects__image{
     display: block;
     width: 100%;
     height: 320px;
     object-fit: cover;
+    transition: transform 0.5s ease;
 }
 .projects__card-content{
     display: flex;
     flex-direction: column;
     gap: 10px;
     padding: 24px;
+    position: relative;
+    background: var(--cards-bc);
 }
 .projects__category{
     font-weight: 400;
     font-size: 10px;
-    color:var(--light-gold);
+    color: var(--light-gold);
 }
 .projects__card-title {
     font-weight: 400;
     font-size: 22px;
     line-height: 135%;
     color: var(--light-color);
+    transition: color 0.3s ease;
+}
+/* Эффекты при наведении */
+@media (hover:hover) and (pointer:fine) {
+    .projects__card:hover {
+        border-color: var(--bronze);
+
+        transform: perspective(1000px)
+        translateY(-8px)
+        rotateX(var(--rotate-x))
+        rotateY(var(--rotate-y));
+
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.6),
+        0 0 20px rgba(213, 164, 44, 0.15);
+    }
+    
+    .projects__card:hover .projects__card-title {
+        color: var(--bronze);
+    }
+}
+/* Отключение анимации при соответствующих  настройках  */
+@media(prefers-reduced-motion: reduce) {
+    .projects__card,
+    .projects__image{
+        transition: none;
+    }
+    .projects__card:hover,
+    .projects__card:hover .projects__image{
+        transform: none;
+    }
 }
 /* Section projects */
 /* section workflow */
 .workflow{
-    background-color:var(--cards-bc);
+    background-color: var(--cards-bc);
     padding-bottom: 104px;
     padding-top: 104px;
-
-
 }
 .workflow__content{
     display: flex;
     justify-content: space-between;
-    align-items:center;
+    align-items: center;
     gap: 72px;
     padding: 40px 0;
 }
 .workflow__title{
-    max-width:700px;
+    max-width: 700px;
     margin: 0;
     font-weight: 400;
     font-size: 52px;
     line-height: 114%;
-    color:var(--light-color);
+    color: var(--light-color);
 }
 .workflow__desc{
     max-width: 400px;
@@ -602,7 +645,7 @@ background: linear-gradient(90deg, rgba(11, 14, 13, 0.93) 0%, rgba(11, 14, 13, 0
     font-weight: 400;
     font-size: 56px;
     line-height: 112%;
-    color:var(--light-color);
+    color: var(--light-color);
 }
 .consultation__title span{
     display: block;
@@ -612,7 +655,7 @@ background: linear-gradient(90deg, rgba(11, 14, 13, 0.93) 0%, rgba(11, 14, 13, 0
 font-weight: 400;
 font-size: 18px;
 line-height: 165%;
-color:var(--second-color);
+color: var(--second-color);
 }
 .consultation__img{
     display: block;
@@ -620,7 +663,7 @@ color:var(--second-color);
     max-width: 550px;
     height: auto;
     aspect-ratio: 548 / 278;
-    object-fit: cover;     
+    object-fit: cover;
     /* aspect-ratio: 548 / 278 — задаёт пропорции изображения.
        object-fit: cover — изображение заполняет заданную область без искажения, при необходимости обрезаясь. */
 }
@@ -632,6 +675,7 @@ color:var(--second-color);
     width: 100%;
     max-width: 670px;
     height: auto;
+    color-scheme: dark;
 }
 .consultation__form-header{
     display: flex;
@@ -642,24 +686,24 @@ color:var(--second-color);
 .consultation__form-title{
     font-weight: 400;
     font-size: 28px;
-    color:var(--light-color);
+    color: var(--light-color);
 }
 .consultation__form-desc{
     font-weight: 400;
     font-size: 14px;
     line-height: 150%;
-    color:var(--second-color);
+    color: var(--second-color);
 }
 .consultation__form-group {
     display: flex;
     flex-direction: column;
     gap: 10px;
     margin: 15px 0 0 0;
-}  
+}
 .consultation__form-group label{
     font-weight: 400;
     font-size: 13px;
-    color:var(--second-color);
+    color: var(--second-color);
 }
 .consultation__form-row{
     display: flex;
@@ -672,11 +716,11 @@ color:var(--second-color);
     border-radius: 3px;
     padding: 16px;
     width: 100%;
-    max-width:400px;
+    max-width: 400px;
     height: auto;
     background-color: var(--dark-bc);
     
-} 
+}
 /* SELECT */
 .consultation__form-group select {
     appearance: none;
@@ -693,14 +737,13 @@ color:var(--second-color);
 }
 
 .consultation__form-group select:hover {
-    border-color: var(--light-gold);
+    border-color: var(--bronze);
 }
-
-.consultation__form-group select:focus-visible {
-    outline: 2px solid var(--light-gold);
-    outline-offset: 2px;
+.consultation__form-group :is(input, select, textarea):focus {
+    outline: none;
+    border-color: var(--bronze);
+    box-shadow: 0 0 0 1px var(--bronze);
 }
-
 /* Стрелочка */
 .consultation__form-group:has(select) {
     position: relative;
@@ -738,8 +781,8 @@ color:var(--second-color);
     }
 
     .consultation__form-group select::picker(select) {
-        background-color: rgba(22, 23, 24, 0.96);
-        border: 1px solid rgba(190, 175, 145, 0.35);
+        background-color: var(--dark-bc);
+        border: 1px solid var(--bronze);
         border-radius: 4px;
         padding: 6px;
         margin-top: 4px;
@@ -748,25 +791,32 @@ color:var(--second-color);
 
     .consultation__form-group select option {
         background-color: transparent;
-        color: #bdbdbd;
+        color: var(--light-color);
         padding: 12px 16px;
         border-radius: 3px;
         cursor: pointer;
-        transition: background-color 0.2s ease;
+        transition: background-color 0.2s ease, color 0.2s ease;
     }
-
-    .consultation__form-group select option:hover,
-    .consultation__form-group select option:focus {
-        background-color: rgba(255, 255, 255, 0.07);
-        color: #f0f0f0;
-    }
-
     .consultation__form-group select option:checked {
-        background-color: rgba(255, 255, 255, 0.09);
-        color: #e8e8e8;
+        background-color: transparent;
+        color: var(--light-gold);
     }
 
     .consultation__form-group select option::checkmark {
+        color: var(--bronze);
+        order: 1;
+        margin-left: auto;
+    }
+    .consultation__form-group select option:not(:disabled):hover {
+        background-color: #29251b;
+        color: var(--light-gold);
+        box-shadow: inset 2px 0 var(--bronze);
+    }
+    .consultation__form-group select option:focus-visible {
+        outline: 1px solid var(--bronze);
+        outline-offset: -1px;
+    }
+    .consultation__form-group select option:disabled {
         display: none;
     }
 }
@@ -777,12 +827,20 @@ color:var(--second-color);
     width: 100%;
     max-width: 604px;
     height: auto;
+    padding: 16px;
+    box-sizing: border-box;
+    resize: none;
+    transition: border-color 0.3s ease;
 }
 .consultation__form-group :is(input, select, textarea){
     font-weight: 400;
     font-size: 14px;
     line-height: 150%;
-    color:var(--second-color);
+    color: var(--light-color);
+}
+.consultation__form-group :is(input, textarea)::placeholder {
+    color: var(--second-color);
+    opacity: 1;
 }
 .consultation__form-agreement {
     display: flex;
@@ -820,7 +878,7 @@ color:var(--second-color);
     font-weight: 400;
     font-size: 12px;
     line-height: 160%;
-    color:var(--second-color);
+    color: var(--second-color);
     cursor: pointer;
 }
 .consultation__form-note{
@@ -832,6 +890,17 @@ color:var(--second-color);
     display: flex;
     justify-content: space-between;
     align-items: center;
+}
+.consultation__form-group input:-webkit-autofill,
+.consultation__form-group input:-webkit-autofill:hover,
+.consultation__form-group input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 1000px var(--dark-bc) inset;
+    -webkit-text-fill-color: var(--light-color) !important;
+    caret-color: var(--light-color);
+}
+
+.consultation__form-group input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 1000px var(--dark-bc) inset, 0 0 0 1px var(--bronze);
 }
 /* section consultation */
 /* section footer */
@@ -845,7 +914,7 @@ color:var(--second-color);
 }
 .footer__main{
     display: flex;
-    justify-content:space-between;
+    justify-content: space-between;
     border-bottom: 1px solid var(--light-gold);
     padding-bottom: 40px;
 }
@@ -875,7 +944,7 @@ color:var(--second-color);
 .footer__title span{
     font-weight: 400;
     font-size: 9px;
-    color:var(--light-gold);
+    color: var(--light-gold);
 }
 .footer__desc{
     font-weight: 400;
@@ -900,7 +969,7 @@ color:var(--second-color);
 .footer__title-name{
     font-weight: 400;
     font-size: 11px;
-    color:var(--light-gold);
+    color: var(--light-gold);
     padding-bottom: 16px;
 }
 .footer__item{
@@ -908,6 +977,36 @@ color:var(--second-color);
     font-weight: 400;
     font-size: 14px;
     color: var(--light-color);
+}
+.footer__nav a,
+.footer__contacts-list a {
+    position: relative;
+    display: inline-block;
+    width: fit-content;
+    color: var(--light-color);
+    transition: color 0.3s ease;
+}
+
+.footer__nav a:hover,
+.footer__contacts-list a:hover {
+    color: var(--bronze);
+}
+
+.footer__nav a::after,
+.footer__contacts-list a::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -4px;
+    width: 0;
+    height: 2px;
+    background-color: var(--bronze);
+    transform: translateX(-50%);
+    transition: width 0.3s ease;
+}
+.footer__nav a:hover::after,
+.footer__contacts-list a:hover::after{
+    width: 100%;
 }
 .footer__bottom{
     display: flex;
@@ -925,7 +1024,7 @@ color:var(--second-color);
 .footer__bottom-slogan {
     font-weight: 400;
     font-size: 12px;
-    color:var(--second-color);
+    color: var(--second-color);
 }
 
 /* section footer */

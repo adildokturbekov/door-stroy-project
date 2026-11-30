@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="./assets/style/index.css">
     <title>Доор Строй</title>
+    <script src="./script.js" defer></script>
 </head>
 <body>
     
@@ -203,7 +204,7 @@
                     <span class="cooperation__label">НАПРАВЛЕНИЯ НАШЕГО ОПЫТА</span>
             </div>
             <div class="projects__content">
-                <h2 class="projects__title">Реализованные проекты</h2>
+                <h2 class="projects__title">Реализованные  проекты</h2>
                 <div class="projects__text">
                 <p class="projects__desc-white">Каждый объект — это отдельная задача, требующая грамотной организации, подходящих материалов и контроля выполнения работ.</p>
                 <p class="projects__desc">В нашем портфолио — жилые и коммерческие объекты различного назначения: от частных домов и коттеджей до магазинов, СТО и складских помещений.</p>
@@ -344,7 +345,7 @@
                         <div class="consultation__form-row">
                             <div class="consultation__form-group">
                                 <label for="client-name">Ваше имя *</label>
-                                <input type="text" id="client-name" name="name" placeholder="Как к вам обращаться" required>
+                                <input type="text" id="client-name" name="name" placeholder="Как к вам обращаться" required spellcheck="false">
                             </div>
                             <div class="consultation__form-group">
                                 <label for="client-phone">Телефон *</label>
@@ -354,7 +355,9 @@
                         <div class="consultation__form-group">
                             <label for="object-type">Тип объекта</label>
                             <select name="object-type" id="object-type">
-                                <option value="" selected disabled>Выберите тип объекта</option>
+                                <option value="" disabled selected hidden>
+                                    Выберите тип объекта
+                                </option>
                                 <option value="commercial">Коммерческое здание</option>
                                 <option value="apartment">Многоквартирный дом</option>
                                 <option value="renovation">Реконструкция</option>
@@ -364,7 +367,9 @@
                         <div class="consultation__form-group">
                             <label for="project-stage">Стадия проекта</label>
                             <select name="project-stage" id="project-stage">
-                                <option value="" selected disabled>Идея, проект или начало работ</option>
+                                <option value="" disabled selected hidden>
+                                    Идея, проект или начало работ
+                                </option>
                                 <option value="idea">Есть идея</option>
                                 <option value="design">Есть готовый проект</option>
                                 <option value="construction">Начало строительства</option>
@@ -373,8 +378,11 @@
                         </div>
                         <div class="consultation__form-group">
                             <label for="project-description">О проекте</label>
-                            <textarea name="project-description" id="description" placeholder="Что планируете построить или обновить?" rows="5">
-
+                            <textarea
+                            name="project-description"
+                            id="project-description"
+                            placeholder="Что планируете построить или обновить?"
+                            rows="5">
                             </textarea>
                         </div>
                         <div class="consultation__form-agreement">
