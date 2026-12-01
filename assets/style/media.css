@@ -1,0 +1,225 @@
+@media (max-width: 1340px) {
+    .container {
+        padding: 10px 50px;
+    }
+}
+@media (max-width: 1266px) {
+    .container {
+        padding: 20px 70px;
+    }
+}
+@media (max-width: 1200px) {
+    .container {
+        padding: 20px 100px;
+    }
+}
+@media (max-width: 1088px) {
+    .services__cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: stretch;
+    gap: 20px;
+}
+.projects__gallery {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: 24px;
+    padding-top: 36px;
+    padding-bottom: 104px;
+}
+.workflow__cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    padding: 40px 0;
+}
+}
+@media (max-width: 1000px) {
+    .container {
+        padding: 20px 120px;
+    }
+    .services__cards {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        align-items: stretch;
+        gap: 50px;
+    }
+    .projects__button {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+.consultation__content {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 72px;
+    padding-top: 40px;
+}
+}
+@media (max-width: 951px) {
+        .container {
+        padding: 10px 56px;
+    }
+    .projects__content {
+        display: flex;
+        flex-wrap: wrap;
+        padding: 36px 0;
+}
+.header__menu {
+    
+    column-gap: 10px;
+}
+.offers__box {
+    
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 42px;
+    
+}
+.offers__img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.workflow__content {
+    flex-wrap: wrap;
+}
+.footer__main {
+    flex-wrap: wrap;
+    gap: 30px;
+}
+}
+@media (max-width: 914px) {
+    .header__btn {
+        display: none;
+    }
+    .header__menu {
+        column-gap: 47px;
+    }
+    .workflow__cards {
+       
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .facts__container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 24px;
+    }
+
+    .facts__container > div {
+        flex: 0 0 calc(50% - 12px);
+        box-sizing: border-box;
+    }
+} 
+@media (max-width: 840px) {
+        .header__menu {
+        column-gap: 31px;
+    }
+}
+@media (max-width: 769px) {
+    .header__logo-box {
+    display: none;
+    }
+    .header__nav {
+        display: none;
+    }
+    .offers__desc-box > p {
+    padding-top: 0px;
+}
+@media (max-width: 641px) {
+        .container {
+        padding: 26px 56px;
+    }
+    .hero__title {
+    font-size: 48px;
+    }
+        .services__cards {
+        grid-template-columns: repeat(1, 1fr)
+        }
+    .workflow {
+    
+    padding-bottom: 20px;
+    padding-top: 20px;
+}
+.offers {
+    padding: 0;
+}
+.section__title {
+    
+    font-size: 40px;
+}
+.cooperation__title {
+    
+    font-size: 28px;
+}
+.workflow__content {
+    gap: 25px;
+}
+.projects__card-content {
+    padding: 14px;
+}
+.footer__bottom {
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.services {
+    padding: 20px 0;
+}
+}
+@media (max-width: 486px) {
+    .section__title-unic {
+    padding: 14px;
+}
+.facts__container {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 24px;
+    }
+
+    .facts__container > div {
+        flex: 0 0 auto;
+        width: 100%;
+    }
+    .projects__title {
+    font-size: 35px;
+    }
+    .cooperation__line {
+    
+    width: 14px;
+    }
+}
+@media (max-width: 376px) {
+    .hero {
+        padding: 0;
+    }
+    .container {
+        padding: 26px 24px
+    }
+    .section__title {
+        font-size: 33px;
+    }
+    .workflow__title {
+    font-size: 35px;
+    }
+    .consultation__title {
+    font-size: 35px;
+    }
+        .workflow__cards {
+        grid-template-columns: repeat(1, 1fr);
+    }
+    .workflow__content {
+    padding: 13px 0;
+    }
+    .workflow__img {
+    display: none;
+    }
+    .consultation__form-row {
+    flex-wrap: wrap;
+    gap: 3px;
+    }
+}
+}
+
