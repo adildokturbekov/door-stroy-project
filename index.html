@@ -467,11 +467,23 @@
                         <div class="consultation__form-row">
                             <div class="consultation__form-group">
                                 <label for="client-name">Ваше имя *</label>
-                                <input type="text" id="client-name" name="name" placeholder="Как к вам обращаться" required spellcheck="false">
+                                <input type="text"
+                                id="client-name"
+                                name="name"
+                                placeholder="Как к вам обращаться"
+                                autocomplete="name"
+                                spellcheck="false"
+                                required>
                             </div>
                             <div class="consultation__form-group">
                                 <label for="client-phone">Телефон *</label>
-                                <input type="tel" id="client-phone" name="phone" placeholder="Номер для связи" required >
+                                <input type="tel"
+                                id="client-phone"
+                                name="phone"
+                                placeholder="+996 (___) ___-___"
+                                autocomplete="tel"
+                                inputmode="tel"
+                                required>
                             </div>
                         </div>
                         <div class="consultation__form-group">
@@ -480,9 +492,13 @@
                                 <option value="" disabled selected hidden>
                                     Выберите тип объекта
                                 </option>
-                                <option value="commercial">Коммерческое здание</option>
+                                <option value="house">Частный дом</option>
+                                <option value="cottage">Коттедж</option>
+                                <option value="a-frame">А-фрейм</option>
+                                <option value="barnhouse">Барнхаус</option>
                                 <option value="apartment">Многоквартирный дом</option>
-                                <option value="renovation">Реконструкция</option>
+                                <option value="commercial">Коммерческий объект</option>
+                                <option value="industrial">Производственный объект</option>
                                 <option value="other">Другое</option>
                             </select>
                         </div>
@@ -493,8 +509,10 @@
                                     Идея, проект или начало работ
                                 </option>
                                 <option value="idea">Есть идея</option>
+                                <option value="planning">Планирование строительства</option>
                                 <option value="design">Есть готовый проект</option>
                                 <option value="construction">Начало строительства</option>
+                                <option value="in-progress">Строительство уже ведётся</option>
                                 <option value="renovation">Реконструкция или ремонт</option>
                             </select>
                         </div>
@@ -503,13 +521,14 @@
                             <textarea
                             name="project-description"
                             id="project-description"
-                            placeholder="Что планируете построить или обновить?"
-                            rows="5">
-                            </textarea>
+                            placeholder="Расскажите о вашем проекте, расположении объекта и планируемых работах..."
+                            rows="5"></textarea>
                         </div>
                         <div class="consultation__form-agreement">
                             <input type="checkbox" id="agreement" name="agreement" required>
-                            <label for="agreement">Я согласен на обработку персональных данных и ознакомлен с политикой конфиденциальности.</label>
+                            <label for="agreement">
+                                Я даю согласие на обработку персональных данных для рассмотрения моей заявки и обратной связи.
+                            </label>
                         </div>
                         <div class="consultation__form-footer">
                         <button type="submit" class="btn consultation__btn">
